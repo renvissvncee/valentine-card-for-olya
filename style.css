@@ -1,0 +1,104 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+}
+
+/* Книжка */
+.book {
+  width: 360px;
+  height: 480px;
+  position: relative;
+  perspective: 2000px;
+}
+
+/* Страница */
+.page {
+  width: 100%;
+  height: 100%;
+  background: #fffaf3;
+  position: absolute;
+  padding: 50px 40px;
+  box-sizing: border-box;
+  border-radius: 12px;
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.2),
+    inset 0 0 40px rgba(0,0,0,0.05);
+
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(.77,0,.18,1);
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Текст */
+.page h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.page h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+.page p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Обложка */
+.cover {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  color: white;
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.3);
+}
+
+.cover p {
+  color: white;
+  opacity: 0.9;
+}
+
+/* Последняя страница */
+.last {
+  background: linear-gradient(135deg, #ffe6eb, #ffd6e0);
+}
+
+.sign {
+  margin-top: 40px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+}
+
+/* Перелистывание */
+.page:not(.active) {
+  transform: rotateY(-180deg);
+}
+
+.page.active {
+  z-index: 10;
+}
+
+/* Лёгкое "дыхание" открытки */
+.book {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
